@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Iffah Kawaii - Cita Rasa Jawa Tengah</title>
+    <style>
+        /* Import 2 jenis font: Montserrat untuk body, Great Vibes untuk logo */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; /* Font utama: Montserrat */
+            color: #333;
+            /* Latar belakang lebih soft */
+            background: linear-gradient(135deg, #f0f8ff, #fbe9e7); 
+            background-attachment: fixed;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.7); /* Transparansi lebih tinggi */
+            backdrop-filter: blur(10px);
+            color: #333;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive; /* Font Logo: Great Vibes */
+            font-size: 2.5rem; /* Ukuran lebih besar */
+            font-weight: 400; /* Great Vibes terlihat bagus di 400 */
+            color: #d16ba5; /* Warna pink/rose gold yang lebih estetik */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #d16ba5; /* Ganti hover color */
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            /* Background tetap menggunakan gambar dengan overlay */
+            background: linear-gradient(120deg, rgba(240,248,255,0.9), rgba(251,233,231,0.9)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80') center/cover;
+            text-align: center;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive; /* Font Judul Utama: Great Vibes */
+            font-size: 4.5rem; /* Ukuran sangat besar */
+            color: #d16ba5; 
+            text-shadow: 2px 2px 6px rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.8); /* Transparansi lebih tebal */
+            padding: 1rem 2rem;
+            border-radius: 30px; /* Lebih membulat */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* MENU */
+        section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            color: #d16ba5; 
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grid lebih lebar */
+            gap: 2.5rem; /* Jarak lebih besar */
+        }
+
+        .menu {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* Shadow lebih lembut */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            padding: 15px; /* Tambahan padding untuk frame lebih besar */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu:hover {
+            transform: translateY(-10px); /* Efek hover lebih menonjol */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .menu img {
+            width: 100%;
+            height: 160px; /* Tinggi gambar diperkecil */
+            object-fit: cover;
+            border-radius: 15px; /* Sudut gambar lebih membulat */
+            transition: transform 0.3s ease;
+        }
+
+        .menu:hover img {
+            transform: scale(1.05); /* Efek zoom saat hover */
+        }
+
+        .menu h3 {
+            color: #ffafcc; /* Warna judul menu */
+            padding: 1rem 0;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.3rem; /* Judul lebih besar */
+        }
+
+        .menu p {
+            padding: 0 0.5rem 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+            flex-grow: 1; /* Deskripsi mengambil ruang yang tersisa */
+        }
+
+        /* KONTAK */
+        #kontak {
+            background: rgba(255,255,255,0.9);
+            padding: 5rem 2rem;
+            border-top: 2px solid #ffafcc;
+            text-align: center;
+        }
+
+        form {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem; /* Padding lebih besar */
+            border-radius: 15px; /* Lebih membulat */
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #d16ba5;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(90deg, #ffc8dd, #d16ba5); /* Gradient yang lebih estetik */
+            border: none;
+            color: #fff; /* Teks putih agar kontras */
+            padding: 1rem 3rem; /* Padding lebih besar */
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(209, 107, 165, 0.4);
+        }
+
+        footer {
+            background: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 2rem;
+            color: #333;
+            backdrop-filter: blur(5px);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .menu img {
+                height: 140px; /* Lebih kecil di mobile */
+            }
+            .menu-list {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Dapur Iffah Kawaii</div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="beranda">
+        <h1>Selamat Datang di Dapur Iffah Kawaii</h1>
+        <p>Hangatnya Jiwa Jawa Tengah tersaji di piring Anda. Rasa Manis, Asam, Pedas, dan Gurihnya berpadu sempurna. Ini bukan sekadar makanan, ini adalah pelukan kehangatan 🌸.</p>
+    </section>
+
+    <section id="menu">
+        <h2>✨ Menu Favorit Kami ✨</h2>
+        <div class="menu-list">
+            <div class="menu">
+                <img src="Lumpia semarang.jpeg.jpg" alt="lumpia semarang">
+                <h3>Lumpia Semarang</h3>
+                <p>Camilan khas Semarang, kulit renyah berisi rebung, udang, dan telur. Pilihan basah atau goreng.</p>
+            </div>
+            
+            <div class="menu">
+                <img src="Nasi Liwet Solo.jpg" alt="nasi liwet solo">
+                <h3>Nasi Liwet Solo</h3>
+                <p>Nasi gurih dimasak santan, disajikan dengan suwiran ayam, areh (santan kental), dan telur pindang.</p>
+            </div>
+            
+            <div class="menu">
+                <img src="Tahu gimbal semarang.jpeg" alt="tahu gimbal semarang">
+                <h3>Tahu Gimbal Semarang</h3>
+                <p>Potongan tahu, lontong, gimbal udang, dan telur, disiram bumbu kacang petis khas Semarang.</p>
+            </div>
+
+            <div class="menu">
+                <img src="Garang asem.jpeg" alt="garang asem">
+                <h3>Garang Asem</h3>
+                <p>Hidangan ayam berkuah santan yang dimasak dengan belimbing wuluh. Rasanya pedas, asam, dan segar.</p>
+            </div>
+
+            <div class="menu">
+                <img src="Sego megono pekalongan.jpeg" alt="sego megono pekalongan">
+                <h3>Sego Megono Pekalongan</h3>
+                <p>Nasi hangat dicampur cacahan nangka muda (megono) berbumbu gurih, lauk wajib khas Pekalongan.</p>
+            </div>
+
+            <div class="menu">
+                <img src="Nasi grombyang pemalang.jpeg" alt="nasi grombyang pemalang">
+                <h3>Nasi Grombyang Pemalang</h3>
+                <p>Nasi dengan kuah kental, daging kerbau (atau sapi), yang porsinya lebih banyak kuah daripada nasi ("grombyang").</p>
+            </div>
+
+            <div class="menu">
+                <img src="Brekecek cilacap.jpeg" alt="brekecek cilacap">
+                <h3>Brekecek Cilacap</h3>
+                <p>Masakan berkuah kental dari bebek atau ikan, dibumbui rempah pedas khas Cilacap.</p>
+            </div>
+            
+            <div class="menu">
+                <img src="Mie ongklok wonosobo.jpeg" alt="mie ongklok wonosobo">
+                <h3>Mie Ongklok Wonosobo</h3>
+                <p>Mie rebus dengan kuah kental bertepung kanji, disajikan dengan potongan kucai dan sate sapi.</p>
+            </div>
+            
+            <div class="menu">
+                <img src="Gudeg Salatiga.jpeg" alt="gudeg salatiga">
+                <h3>Gudeg Salatiga</h3>
+                <p>Gudeg pedas dan gurih khas Salatiga, disajikan lengkap dengan krecek dan sambal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2>💌 Hubungi Kami 💌</h2>
+        <p>Ada yang ingin dipesan atau ditanyakan? Kami siap membantu dengan senang hati 💕</p>
+        <form>
+            <input type="text" placeholder="Nama Anda" required>
+            <input type="email" placeholder="Email Anda" required>
+            <textarea rows="4" placeholder="Pesan atau pertanyaan..." required></textarea>
+            <button type="submit">Kirim Pesan</button>
+        </form>
+        <div style="margin-top:2rem;">
+            <p style="font-weight: 600; margin-bottom: 0.5rem; color: #d16ba5; font-size: 1.1rem;">Ikuti Kami di Media Sosial:</p>
+            <p><strong>Instagram:</strong> @dapuriffah_kawaii</p>
+            <p><strong>TikTok:</strong> @dapur_kawaii</p>
+            <p><strong>X (Twitter):</strong> @kawaii_</p>
+            <p><strong>Facebook:</strong> Dapur Iffah kawaii Official</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Dapur Iffah Kawaii | Cita Rasa Makanan Jawa Tengah yang Menarik</p>
+    </footer>
+
+</body>
+</html>
